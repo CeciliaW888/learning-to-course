@@ -20,38 +20,24 @@ Before generating anything, ask these questions to determine course structure:
 
 Use answers to dynamically generate the curriculum. Do NOT default to 21 days — match the user's needs.
 
-## Step 2: Design Playground (Optional but Recommended)
+## Step 2: Pick the Title Font
 
-Before generating the full course, offer the user a **design playground** — a single HTML file they can open in their browser to explore and customize the website look. This lets users choose their preferred style before you generate hundreds of files.
+Every course shares one light look (`assets/course-theme.css`): paper background, ink blue for actions, one coral accent. Do not offer accent colours or a dark theme. The only choice is the title font, and it follows the subject:
 
-**What the playground shows:**
-- **Progress card styles** — donut ring + streak combo with adjustable ring size, stroke, cell height, colors
-- **Accent color palette** — live preview of terracotta, teal, forest, coral, amber, or custom color
-- **Dark/light mode** — toggle to see both themes
-- **Typography** — font pairing preview (heading + body fonts)
+| `TITLE_STYLE` | Font | Use it for |
+|---|---|---|
+| `plain` (default) | Familjen Grotesk | Data, software, technical and work topics |
+| `reading` | Newsreader | Money, policy, history, ideas |
+| `hand` | Excalifont | Playful or personal topics, **only when the user asks for it** |
 
-**How to generate it:**
-1. Create the playground as a single self-contained HTML file (inline CSS/JS, no dependencies)
-2. Save to `/tmp/course-playground.html` (ephemeral — NEVER in the course repo)
-3. Open it in the user's browser: `start /tmp/course-playground.html` (Windows) or `open /tmp/course-playground.html` (macOS)
-4. Include a "Copy" button that outputs a natural-language prompt describing the user's chosen settings
-5. User pastes the prompt back, and you apply those settings when generating the course
+Choose from the topic and tell the user which one you picked in one line. Don't stop to ask. If unsure, use `plain`.
 
-**Playground controls:**
-- Accent color picker + presets (Terracotta, Teal, Forest, Coral, Amber)
-- Ring size slider (60-140px)
-- Ring stroke slider (3-12px)
-- Cell height slider (12-36px)
-- Card border-radius slider (0-24px)
-- Dark mode toggle
-- Show/hide: day numbers, header, week labels
-
-**When to skip:** If the user says "just use defaults" or "whatever looks good", skip the playground and use terracotta palette with default settings.
+**Never use:** Inter, Space Grotesk, Instrument Serif, Fraunces, Geist, Poppins, Montserrat, Roboto, Open Sans, Lato or Playfair Display. They are what AI reaches for by default. JetBrains Mono is for code only, never for labels. Also no purple, gradients, emoji in headings, or tiny spaced-out capitals above titles.
 
 ## Step 3: Generate Content
 
 1. Create repo structure (`week-01/`, `website/`, `website/modules/`, `website/data/`, `website/diagrams/`, `website/icons/`)
-2. Copy `assets/styles.css` → `website/styles.css` and `assets/main.js` → `website/main.js` (verbatim)
+2. Copy `styles.css`, `main.js`, `course-theme.css`, `course-theme.js` and `fonts/` from `assets/` to `website/` (verbatim)
 3. Generate daily study guides (`.md` files in `week-XX/`) — 8 sections each, 800-1500 words
 4. Generate module HTML fragments (`website/modules/XX-topic.html`) — NO DOCTYPE, NO `<html>`, NO `<script src>`
 5. Generate `website/data/flashcards.json` (5+ cards per day) and `website/data/quiz-01.json` through `quiz-{DAY_COUNT}.json` (3+ questions each)
@@ -128,6 +114,9 @@ Adjust daily time per session based on user's availability. 30-min sessions = li
 └── website/
     ├── styles.css         ← copied from assets/styles.css (NEVER regenerate)
     ├── main.js            ← copied from assets/main.js (NEVER regenerate)
+    ├── course-theme.css   ← copied from assets (sets the look, NEVER regenerate)
+    ├── course-theme.js    ← copied from assets (NEVER regenerate)
+    ├── fonts/             ← copied from assets
     ├── index.html         ← built from assets/tab-index-template.html
     ├── manifest.json
     ├── sw.js
@@ -209,10 +198,11 @@ Every course website is a PWA. No exceptions. Required files: `manifest.json`, `
 - Always `await` async cache operations — `caches.match()` returns a Promise
 - Include ALL icon files in pre-cache list
 - Validate `resp.ok` before injecting fetched HTML into the page
-- Default theme: `#c4825a` (terracotta) / `#f5f0eb` (warm cream)
+- Manifest colours: `theme_color` `#2b478f` (ink blue), `background_color` `#fbfaf6` (paper)
+- Pre-cache `course-theme.css`, `course-theme.js`, `fonts/excalifont.woff2` and `course-sketch.webp` if there is one
 
 **Icon generation:** If the user doesn't provide icons, generate them programmatically:
-- Use Python + Pillow to create simple branded icons with the accent color
+- Use Python + Pillow to create simple icons in ink blue (`#2b478f`) on paper (`#fbfaf6`)
 - Required sizes: 192×192, 512×512 (regular), 192×192, 512×512 (maskable with full bleed), 180×180 (Apple touch)
 - Maskable icons must have the safe zone (80% center area) containing the design
 - Save to `website/icons/`
@@ -244,16 +234,16 @@ All courses use a **tab-based accordion layout** regardless of length. The accor
 
 | Course Length | Week Subtabs | Accordion Cards | Progress Card |
 |--------------|-------------|----------------|---------------|
-| 5-7 days (1 week) | None — all cards shown directly | 5-7 cards, no week grouping | Donut ring + single row of cells |
-| 8-14 days (2 weeks) | Week 1 / Week 2 | 7 cards per week tab | Donut ring + 2×7 streak grid |
-| 15-21 days (3 weeks) | Week 1 / Week 2 / Week 3 | 7 cards per week tab | Donut ring + 3×7 streak grid |
-| 22-30 days (4 weeks) | Week 1 / Week 2 / Week 3 / Week 4 | 7-8 cards per week tab | Donut ring + 4×7 streak grid |
+| 5-7 days (1 week) | None — all cards shown directly | 5-7 cards, no week grouping | Row of day cells |
+| 8-14 days (2 weeks) | Week 1 / Week 2 | 7 cards per week tab | Row of day cells |
+| 15-21 days (3 weeks) | Week 1 / Week 2 / Week 3 | 7 cards per week tab | Row of day cells |
+| 22-30 days (4 weeks) | Week 1 / Week 2 / Week 3 / Week 4 | 7-8 cards per week tab | Row of day cells |
 
 For short courses (≤7 days), skip the week subtabs entirely — show all cards in a single list. The accordion still lazy-loads content on click, keeping the page fast.
 
 ### What the website provides:
 - **Hero section** — course title, subtitle, tags, PWA install button
-- **Progress card** — donut ring (90px) on left + streak calendar grid on right. Ring shows percentage and day count. Cells are clickable to toggle completion, persisted in localStorage.
+- **Progress** — one row of day cells with a count. Cells are clickable to toggle completion, persisted in localStorage.
 - **Sticky tab navigation** — Learning Content, Diagrams, Flashcards, Quiz, Resources (NO Curriculum tab — the accordion IS the curriculum)
 - **Learning Content tab (DEFAULT)** — week subtabs (if 2+ weeks), each showing collapsible accordion cards. Content lazy-loads on card click. Prev/Next buttons added dynamically via `goToDay()`.
 - **Quiz/Flashcard tabs** — load from `website/data/*.json`
@@ -275,7 +265,10 @@ The PWA website uses a pre-built runtime. Do NOT generate CSS or JS from scratch
 
 1. Copy `assets/styles.css` → `website/styles.css` (verbatim, never modify)
 2. Copy `assets/main.js` → `website/main.js` (verbatim, never modify)
+   - Also copy `assets/course-theme.css`, `assets/course-theme.js` and `assets/fonts/` (verbatim). The theme loads last and sets the look.
 3. Customize `assets/tab-index-template.html` → `website/index.html` (replace tokens)
+   - `TITLE_STYLE` is `plain`, `reading` or `hand` (Step 2). `COURSE_SLUG` is a short name such as `sql-basics`.
+   - `HERO_ART` is one drawing of the subject: `<img class="hero-art" src="course-sketch.webp" width="1120" height="840" alt="">`. With no drawing, replace it with nothing; the title then fills the width.
 4. Write module content to `website/modules/01-topic.html`, `02-topic.html`, etc.
    - Each file contains ONLY a `<section class="module" id="module-N">` block
    - NO `<!DOCTYPE>`, `<html>`, `<head>`, `<body>`, or `<script src>` tags
@@ -284,7 +277,7 @@ The PWA website uses a pre-built runtime. Do NOT generate CSS or JS from scratch
 > **CRITICAL: Module files are HTML FRAGMENTS, not full documents.**
 > NO `<!DOCTYPE>`, `<html>`, `<head>`, `<body>`, or `<script src>` tags.
 > See `references/interactive-elements.md` for the full module HTML structure, class names, and quiz patterns.
-> See `references/tab-website-template.md` for accent color palettes.
+> See `references/design-system.md` for colours and fonts.
 
 ## Parallel Generation (10+ Day Courses)
 
@@ -331,7 +324,7 @@ concurrency:
 These files are used during generation but must NOT appear in the final repo:
 
 - **`briefs/`** — Day brief files used for parallel generation. Delete after all daily guides and modules are generated.
-- **Playground HTML files** — Design exploration tools (e.g., `progress-playground.html`). Create in `/tmp/` or a gitignored location, never in the course repo.
+- **Playground HTML files** — Any design experiments. Keep in `/tmp/`, never in the course repo.
 - **Test scripts** — Playwright test files created during development. Keep in `/tmp/`.
 
 Add to the final delivery checklist: `find . -name "*.playground.html" -o -name "briefs" -type d` must return empty.
@@ -359,7 +352,7 @@ Specify language when creating: `"Turn AI Agents into a course in Simplified Chi
 
 **Supported:** English (default), Simplified Chinese, Bilingual (both)
 
-**Chinese courses:** `lang="zh-CN"`, load Noto Serif SC font, Chinese punctuation, translate UI labels, keep technical terms in English with Chinese explanation: `ReAct（推理与行动结合）`, keep code comments in English.
+**Chinese courses:** `lang="zh-CN"`, add `&family=Noto+Sans+SC:wght@400;600;700` to the font link (or `Noto+Serif+SC` with `reading`), Chinese punctuation, translate UI labels, keep technical terms in English with Chinese explanation: `ReAct（推理与行动结合）`, keep code comments in English.
 
 **Bilingual:** Primary language first, section headers in both: `## 核心概念 Core Concepts`. Find Chinese-language videos on Bilibili where available.
 
@@ -377,10 +370,11 @@ Read `references/design-philosophy.md` when writing daily guides and module HTML
 - `interactive-elements.md` — Quiz types, flashcards, animations, all interactive patterns
 - `excalidraw.md` — Diagram workflow, MCP commands, export steps, ready-to-use templates
 - `pwa-setup.md` — Complete PWA implementation guide
-- `design-system.md` — Visual design system documentation (source of truth is `assets/styles.css`)
+- `design-system.md` — Visual design system documentation (source of truth is `assets/course-theme.css`)
 
 ### `assets/` — Files used in output (copied into courses)
 - `styles.css` — Pre-built CSS framework (copy verbatim, NEVER regenerate)
+- `course-theme.css`, `course-theme.js`, `fonts/` — The shared look, keyboard support and title font (copy verbatim)
 - `main.js` — Pre-built JS engine (copy verbatim, NEVER regenerate)
 - `tab-index-template.html` — Tab-based index.html shell (copy + replace tokens)
 - `README-template.md` — README template (copy + replace tokens)

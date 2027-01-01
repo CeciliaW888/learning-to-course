@@ -2,7 +2,7 @@
 
 > COURSE_TAGLINE
 
-[![PWA Ready](https://img.shields.io/badge/PWA-Ready-ACCENT_HEX_NOHASH)](https://GITHUB_USERNAME.github.io/GITHUB_REPO/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Ready-2b478f)](https://GITHUB_USERNAME.github.io/GITHUB_REPO/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Days](https://img.shields.io/badge/Course-DAY_COUNT_Days-blue.svg)](#course-outline)
 
@@ -25,7 +25,7 @@ LEARNING_GOALS
 
 COURSE_OUTLINE_TABLES
 
-## 🚀 Get Started
+## Get Started
 
 ### Learn Online
 
@@ -69,7 +69,7 @@ start website/index.html
 2. Click the "Install" icon in the address bar, or the install prompt on the page
 3. Once installed, open directly from your desktop/home screen — works offline
 
-## 📦 Repo Structure
+## Repo Structure
 
 ```
 GITHUB_REPO/

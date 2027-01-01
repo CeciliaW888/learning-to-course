@@ -1,51 +1,34 @@
 # Design System
 
-> **Note:** These tokens are implemented in `assets/styles.css`. This file documents the design decisions; the CSS is the source of truth.
+> **Source of truth:** `assets/course-theme.css`. It loads last and sets the look. `assets/styles.css` holds the layout of the interactive parts.
 
-Visual language for learning-to-course websites. Warm, inviting, not the typical purple-gradient AI look.
+One light look for every course, so they read as a family. What changes is the drawing and the title font, never the colours.
 
-## Color Palette
+## Colours
 
-```css
-:root {
-  /* Primary - Warm terracotta (focus, CTAs) */
-  --primary: #c4825a;
-  --primary-hover: #b07149;
-  
-  /* Background - Warm cream */
-  --bg-base: #f5f0eb;
-  --bg-card: #ffffff;
-  --bg-hover: #fef9f5;
-  
-  /* Text */
-  --text-primary: #2d2d2d;
-  --text-secondary: #6b6b6b;
-  --text-muted: #999999;
-  
-  /* Accents */
-  --accent-green: #4a7c59; /* completed */
-  --accent-yellow: #f4d35e; /* in progress */
-  --accent-blue: #5b8fa3; /* resources */
-  --accent-red: #c86b5a; /* challenges */
-  
-  /* Borders */
-  --border: #e5ddd5;
-  --border-light: #f0ebe6;
-}
-```
+| Name | Value | Job |
+|---|---|---|
+| Paper | `#fbfaf6` | Opening band |
+| Sheet | `#fffdf8` | Page background |
+| Tint | `#f5f0e2` | Callouts, cards, quiz options |
+| Ink | `#1d1b19` | Text and strong lines |
+| Soft ink | `#57534c` | Secondary text |
+| Ink blue | `#2b478f` | Anything you can press, and finished days |
+| Coral | `#e2694e` | One small accent, such as the current tab |
 
-## Typography
+Light only. No dark mode, gradients, purple, or a colour per course.
+
+## Type
+
+Titles follow the subject. Set `data-title` on `<html>`:
+
+- `plain`: Familjen Grotesk 600. Data, technical and work topics. The default.
+- `reading`: Newsreader 500. Money, policy, history, ideas.
+- `hand`: Excalifont 400. Playful or personal topics, only when the user asks.
+
+Body text is Nunito Sans. JetBrains Mono is for code only. Smallest text is 14px.
 
 ```css
-/* Headings - Serif for warmth */
---font-heading: 'Noto Serif SC', 'Crimson Pro', Georgia, serif;
-
-/* Body - Clean sans-serif */
---font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-/* Code - Monospace */
---font-code: 'JetBrains Mono', 'Fira Code', monospace;
-
 /* Sizes */
 --text-xs: 0.75rem;   /* 12px */
 --text-sm: 0.875rem;  /* 14px */
@@ -101,7 +84,7 @@ Visual language for learning-to-course websites. Warm, inviting, not the typical
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-green), var(--primary));
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 ```
@@ -264,15 +247,7 @@ Visual language for learning-to-course websites. Warm, inviting, not the typical
 
 ## Icons
 
-Use emoji for quick visual cues:
-- ✅ Completed
-- 📚 Resource
-- 🎯 Quiz
-- 💡 Key concept
-- ⏱️ Time estimate
-- 🎓 Certificate
-- 🔥 Streak
-- ⭐ Favorite
+Words first. Don't put emoji in headings, tabs or buttons.
 
 ## Accessibility
 

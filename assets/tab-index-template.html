@@ -1,70 +1,34 @@
 <!DOCTYPE html>
-<html lang="LANG_CODE">
+<html lang="LANG_CODE" data-course="COURSE_SLUG" data-title="TITLE_STYLE">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COURSE_TITLE</title>
   <meta name="description" content="COURSE_DESCRIPTION">
-  <meta name="theme-color" content="ACCENT_HEX">
+  <meta name="theme-color" content="#fbfaf6">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PWA_SHORT_NAME">
 
   <!-- Fonts -->
-  <!-- English default: -->
-  <!-- <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> -->
-  <!-- Chinese: add &family=Noto+Serif+SC:wght@400;600;700 to the URL above -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  FONT_IMPORT_LINE
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Newsreader:opsz,wght@6..72,500&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Framework CSS (for interactive module elements) -->
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* ── Accent palette — replace all four ACCENT_* tokens ── */
-    :root {
-      /* Tab layout vars */
-      --accent:       ACCENT_COLOR;
-      --accent-hover: ACCENT_HOVER;
-      --accent-light: ACCENT_LIGHT;
-      --accent-muted: ACCENT_MUTED;
-      /* styles.css compat: module files use --color-accent-* and --color-text-* */
-      --color-accent:       ACCENT_COLOR;
-      --color-accent-hover: ACCENT_HOVER;
-      --color-accent-light: ACCENT_LIGHT;
-      --color-accent-muted: ACCENT_MUTED;
-      --color-text-secondary: #6b5c52;
-      --color-text-muted: #9e8e84;
-      --color-surface: #ffffff;
-      --color-border: #e8e0d8;
-      --accent-green: #4a7c59;
-      --accent-red:   #c86b5a;
-
-      --cream: #f5f0eb; --white: #ffffff; --border: #e8e0d8;
-      --shadow: rgba(0,0,0,0.08); --text-primary: #2c2420;
-      --text-secondary: #6b5c52; --text-muted: #9e8e84;
-      --radius: 12px; --max-w: 860px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --cream: #1a1614; --white: #242220; --border: #3a3430;
-        --shadow: rgba(0,0,0,0.3); --text-primary: #e8e0d8;
-        --text-secondary: #a09890; --text-muted: #706860;
-      }
-      .hero { background: linear-gradient(135deg, var(--cream) 0%, #221e1a 100%) !important; }
-    }
-
-    /* Optional: paste font-family overrides here for non-Latin courses */
-    FONT_OVERRIDE_CSS
+    /* Layout only. Colours and fonts come from course-theme.css, which loads after this. */
+    :root { --accent: #2b478f; --radius: 12px; --max-w: 1040px; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--cream); color: var(--text-primary); line-height: 1.6; }
+    body { background: var(--cream); color: var(--text-primary); line-height: 1.6; }
 
     /* ── Tab Nav ── */
     .tab-nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--border); box-shadow: 0 1px 4px var(--shadow); }
@@ -78,12 +42,11 @@
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
     main > .section { display: none; padding: 32px 0 64px; }
     main > .section.active { display: block; }
-    .section-heading { font-family: 'Crimson Pro', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+    .section-heading { font-size: 1.6rem; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
 
     /* ── Hero ── */
-    .hero { background: linear-gradient(135deg, var(--cream) 0%, color-mix(in srgb, var(--accent) 8%, var(--cream)) 100%); padding: 48px 20px 40px; text-align: center; }
-    .hero-emoji { font-size: 3.5rem; margin-bottom: 16px; }
-    .hero h1 { font-family: 'Crimson Pro', serif; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 700; margin-bottom: 12px; }
+    .hero { background: var(--cream); padding: 48px 20px 40px; text-align: center; }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 700; margin-bottom: 12px; }
     .hero-subtitle { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 20px; }
     .hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
     .hero-tag { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-light); border-radius: 20px; padding: 4px 14px; font-size: 0.85rem; font-weight: 500; }
@@ -91,7 +54,7 @@
     .install-btn-hero:hover { background: var(--accent-hover); }
     .install-btn-hero.visible { display: inline-block; }
 
-    /* ── Progress Card — donut ring + streak grid ── */
+    /* ── Progress: one row of days ── */
     .progress-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); padding: 20px 24px; margin: 24px 20px 0; max-width: var(--max-w); margin-inline: auto; display: flex; align-items: center; gap: 24px; }
     .progress-ring-wrap { flex-shrink: 0; position: relative; width: 90px; height: 90px; }
     .progress-ring { transform: rotate(-90deg); }
@@ -120,11 +83,6 @@
     .day-card-title { font-weight: 600; font-size: 0.95rem; }
     .day-card-meta { display: flex; align-items: center; gap: 10px; }
     .day-type { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
-    .type-foundations { background: #d1fae5; color: #065f46; }
-    .type-concepts   { background: #fef3c7; color: #92400e; }
-    .type-advanced   { background: #ffe4e6; color: #9f1239; }
-    .type-project    { background: #ede9fe; color: #5b21b6; }
-    .type-review     { background: #e0f2fe; color: #075985; }
     .chevron { font-size: 0.8rem; color: var(--text-muted); transition: transform 0.2s; }
     .day-card.open .chevron { transform: rotate(180deg); }
     .day-card-body { display: none; border-top: 1px solid var(--border); }
@@ -179,23 +137,24 @@
   </style>
 
   <script src="main.js" defer></script>
+  <link rel="stylesheet" href="course-theme.css">
+  <script src="course-theme.js" defer></script>
 </head>
 <body>
 
 <!-- ── Tab Nav ── -->
 <nav class="tab-nav" aria-label="Course sections">
   <div class="tab-nav-inner">
-    <button class="tab-btn active" data-tab="modules"     id="tab-modules">📖 Learning Content</button>
-    <button class="tab-btn"        data-tab="diagrams"    id="tab-diagrams">🗺 Diagrams</button>
-    <button class="tab-btn"        data-tab="flashcards"  id="tab-flashcards">🃏 Flashcards</button>
-    <button class="tab-btn"        data-tab="quiz"        id="tab-quiz">✅ Quiz</button>
-    <button class="tab-btn"        data-tab="resources"   id="tab-resources">🔗 Resources</button>
+    <button class="tab-btn active" data-tab="modules"     id="tab-modules">Learning Content</button>
+    <button class="tab-btn"        data-tab="diagrams"    id="tab-diagrams">Diagrams</button>
+    <button class="tab-btn"        data-tab="flashcards"  id="tab-flashcards">Flashcards</button>
+    <button class="tab-btn"        data-tab="quiz"        id="tab-quiz">Quiz</button>
+    <button class="tab-btn"        data-tab="resources"   id="tab-resources">Resources</button>
   </div>
 </nav>
 
 <!-- ── Hero ── -->
-<div class="hero">
-  <div class="hero-emoji">HERO_EMOJI</div>
+<div class="hero"><div class="hero-in"><div>
   <h1>COURSE_TITLE</h1>
   <p class="hero-subtitle">COURSE_SUBTITLE</p>
   <div class="hero-tags">
@@ -204,10 +163,12 @@
     <span class="hero-tag">TAG_3</span>
     <span class="hero-tag">TAG_4</span>
   </div>
-  <button class="install-btn-hero" id="install-btn-hero">📲 Install App</button>
+  <button class="install-btn-hero" id="install-btn-hero">Install App</button>
 </div>
+HERO_ART
+</div></div>
 
-<!-- ── Progress Card — donut ring + streak grid ── -->
+<!-- ── Progress: one row of days ── -->
 <div class="progress-card">
   <div class="progress-ring-wrap">
     <svg class="progress-ring" width="90" height="90" viewBox="0 0 90 90">
@@ -268,7 +229,7 @@ const DAY_COUNT     = NUMBER_OF_DAYS;       /* integer, e.g. 21 */
 const MODULE_FILES  = MODULE_FILES_JSON;    /* array of file paths, e.g. ['modules/01-intro.html', ...] */
 const MODULE_TITLES = MODULE_TITLES_JSON;   /* array of day title strings, e.g. ['What is an AI Agent?', ...] */
 const MODULE_TYPES  = MODULE_TYPES_JSON;    /* array of type strings per day: 'foundations'|'concepts'|'advanced'|'project'|'review' */
-const WEEK_NAMES    = WEEK_NAMES_JSON;      /* array of week headings, e.g. ['🧠 Week 1: Foundations', ...] */
+const WEEK_NAMES    = WEEK_NAMES_JSON;      /* array of week headings, e.g. ['Week 1: Foundations', ...] */
 const WEEK_RANGES   = WEEK_RANGES_JSON;     /* array of [startIdx, endIdx] pairs (0-based), e.g. [[0,6],[7,13],[14,20]] */
 const DIAGRAM_FILES = DIAGRAM_FILES_JSON;   /* array of SVG paths, e.g. ['diagrams/overview.svg'] or [] */
 const STORAGE_KEY   = 'COURSE_STORAGE_KEY'; /* unique string, e.g. 'course-ai-agents-progress' */
@@ -291,7 +252,7 @@ tabs.forEach(btn => {
   });
 });
 
-/* ── Day grid + donut ring progress ── */
+/* ── Day grid and progress ── */
 function buildDayGrid() {
   const grid = document.getElementById('day-grid');
   const done = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -435,7 +396,7 @@ document.addEventListener('click', function(e) {
   if (explanation) {
     const fb = document.createElement('p');
     fb.className = 'quiz-feedback';
-    fb.style.cssText = `background:${correct ? '#d1fae5' : '#fee2e2'};border-left:3px solid ${correct ? '#10b981' : '#ef4444'};color:${correct ? '#065f46' : '#991b1b'};`;
+    fb.style.cssText = `background:${correct ? '#d1fae5' : '#fee2e2'};border-radius:10px;padding:12px 16px;color:${correct ? '#065f46' : '#991b1b'};`;
     fb.textContent = explanation;
     card.appendChild(fb);
   }

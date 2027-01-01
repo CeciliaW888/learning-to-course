@@ -6,13 +6,13 @@
 /* ---------- 1. Custom Properties ---------- */
 :root {
   /* Accent (overridable per course via _base.html) */
-  --color-accent: #c4825a;
-  --color-accent-hover: #b07149;
-  --color-accent-light: rgba(196,130,90,0.12);
-  --color-accent-muted: rgba(196,130,90,0.06);
+  --color-accent: #2b478f;
+  --color-accent-hover: #2b478f;
+  --color-accent-light: #f5f0e2;
+  --color-accent-muted: #f5f0e2;
 
   /* Backgrounds */
-  --bg-base: #f5f0eb;
+  --bg-base: #fffdf8;
   --bg-warm: #f0ebe4;
   --bg-card: #ffffff;
   --bg-hover: #fef9f5;
@@ -30,7 +30,7 @@
   --accent-red: #c86b5a;
 
   /* Actor colors (chat, flow diagrams) */
-  --actor-1: #c4825a;
+  --actor-1: #2b478f;
   --actor-2: #5b8fa3;
   --actor-3: #4a7c59;
   --actor-4: #b8860b;
@@ -41,8 +41,8 @@
   --border-light: #f0ebe6;
 
   /* Typography */
-  --font-heading: 'Crimson Pro', 'Noto Serif SC', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Familjen Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', 'Noto Sans SC', system-ui, sans-serif;
   --font-code: 'JetBrains Mono', 'Fira Code', monospace;
 
   --text-xs: 0.75rem;

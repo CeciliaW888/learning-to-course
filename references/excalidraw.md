@@ -154,15 +154,6 @@ mcporter call excalidraw.export_to_image format=png \
 }
 ```
 
-**Dark mode support:**
-```css
-@media (prefers-color-scheme: dark) {
-  .diagram-img {
-    filter: invert(0.88) hue-rotate(180deg);
-  }
-}
-```
-
 ---
 
 ## Automated Generation Workflow
@@ -217,7 +208,7 @@ Each template includes the Excalidraw JSON structure and MCP commands to generat
 
 ```
 Primary Blue:    #a5d8ff  (frameworks, process steps)
-Primary Purple:  #b197fc  (core concepts, agents)
+Ink blue light:  #9db0e0  (core concepts, agents)
 Green:           #96f2d7  (solutions, outputs, success)
 Yellow:          #ffd43b  (attention, titles, highlights)
 Red/Pink:        #ffa8a8  (problems, risks, inputs)
@@ -241,7 +232,7 @@ Dark text:       #1e1e1e  (labels)
 # Center hub
 mcporter call excalidraw.create_element \
   type=ellipse x:350 y:180 width:120 height:120 \
-  backgroundColor="#b197fc" text="AI Agent" fontSize:18
+  backgroundColor="#9db0e0" text="AI Agent" fontSize:18
 
 # Perceive node (top-left)
 mcporter call excalidraw.create_element \
@@ -291,7 +282,7 @@ mcporter call excalidraw.create_element type=arrow startX:680 startY:380 endX:68
       "type": "ellipse",
       "x": 350, "y": 180,
       "width": 120, "height": 120,
-      "backgroundColor": "#b197fc",
+      "backgroundColor": "#9db0e0",
       "strokeColor": "#1e1e1e",
       "strokeWidth": 2,
       "label": { "text": "AI Agent", "fontSize": 18, "fontFamily": 1 }
@@ -353,7 +344,7 @@ mcporter call excalidraw.create_element \
 
 mcporter call excalidraw.create_element \
   type=rectangle x:550 y:30 width:220 height:60 \
-  backgroundColor="#b197fc" text="🤖 Agent" fontSize:18 roundness:8
+  backgroundColor="#9db0e0" text="🤖 Agent" fontSize:18 roundness:8
 
 # Feature rows (repeat pattern for each feature)
 # Row 1: Memory
@@ -423,7 +414,7 @@ mcporter call excalidraw.create_element \
 # LLM brain
 mcporter call excalidraw.create_element \
   type=rectangle x:250 y:120 width:260 height:80 \
-  backgroundColor="#b197fc" text="🧠 LLM\nParse intent → Select tool → Format args" \
+  backgroundColor="#9db0e0" text="🧠 LLM\nParse intent → Select tool → Format args" \
   fontSize:13 roundness:12
 
 # Tool router
@@ -478,7 +469,7 @@ mcporter call excalidraw.create_element type=arrow startX:380 startY:420 endX:38
 # Orchestrator (center)
 mcporter call excalidraw.create_element \
   type=ellipse x:300 y:200 width:160 height:100 \
-  backgroundColor="#b197fc" text="🎯 Orchestrator\nAgent" fontSize:14
+  backgroundColor="#9db0e0" text="🎯 Orchestrator\nAgent" fontSize:14
 
 # Specialist agents (surrounding)
 mcporter call excalidraw.create_element \
@@ -528,7 +519,7 @@ mcporter call excalidraw.create_element \
 # Central topic
 mcporter call excalidraw.create_element \
   type=ellipse x:320 y:200 width:180 height:100 \
-  backgroundColor="#b197fc" text="Week 1\nAI Agent\nFoundations" fontSize:15
+  backgroundColor="#9db0e0" text="Week 1\nAI Agent\nFoundations" fontSize:15
 
 # Branch 1: What is an Agent?
 mcporter call excalidraw.create_element \
@@ -619,7 +610,7 @@ function generateConceptMap(weekNumber, concepts) {
     type: "ellipse",
     x: centerX - 90, y: centerY - 50,
     width: 180, height: 100,
-    backgroundColor: "#b197fc",
+    backgroundColor: "#9db0e0",
     label: { text: `Week ${weekNumber}\nConcepts`, fontSize: 16 }
   });
   

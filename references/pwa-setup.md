@@ -54,8 +54,8 @@ website/
   "id": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#c4825a",
-  "background_color": "#f5f0eb",
+  "theme_color": "#2b478f",
+  "background_color": "#fbfaf6",
   "categories": ["education"],
   "lang": "en",
   "dir": "ltr",
@@ -100,8 +100,8 @@ website/
 | `id` | Recommended | Stable identity for the app. Use `./` |
 | `display` | Yes | Always `standalone` (no browser chrome) |
 | `orientation` | Optional | `portrait-primary` for course reading; omit for flexible |
-| `theme_color` | Yes | Browser UI color. Use `#c4825a` (terracotta) |
-| `background_color` | Yes | Splash screen BG. Use `#f5f0eb` (warm cream) |
+| `theme_color` | Yes | Browser UI color. Use `#2b478f` (ink blue) |
+| `background_color` | Yes | Splash screen BG. Use `#fbfaf6` (paper) |
 | `categories` | Optional | `["education"]` for app store hints |
 | `icons` | Yes | Minimum: 192 + 512 (both any + maskable) |
 
@@ -127,7 +127,7 @@ Add ALL of these to `index.html`:
 <link rel="manifest" href="manifest.json">
 
 <!-- Theme color -->
-<meta name="theme-color" content="#c4825a">
+<meta name="theme-color" content="#2b478f">
 
 <!-- iOS PWA support (Safari doesn't read manifest for these) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,9 @@ const PRECACHE_URLS = [
   './manifest.json',
   './styles.css',
   './main.js',
+  './course-theme.css',
+  './course-theme.js',
+  './fonts/excalifont.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-192-maskable.png',
@@ -385,7 +388,7 @@ For simple course icons, generate inline SVG and convert:
 ```html
 <!-- Icon as inline SVG — screenshot or convert to PNG -->
 <svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="0" fill="#c4825a"/>
+  <rect width="512" height="512" rx="0" fill="#2b478f"/>
   <text x="256" y="280" text-anchor="middle" font-size="200"
         font-family="-apple-system, sans-serif" fill="white">🤖</text>
 </svg>
@@ -410,7 +413,7 @@ function generatePWAIcons(emoji, courseName) {
     const ctx = canvas.getContext('2d');
 
     // Background
-    ctx.fillStyle = '#c4825a';
+    ctx.fillStyle = '#2b478f';
     ctx.fillRect(0, 0, size, size);
 
     // For maskable: scale content to 80% (safe zone)
@@ -453,7 +456,7 @@ async function generateIcon(emoji, size, outputPath, maskable = false) {
 
   await page.setContent(`
     <html><body style="margin:0;display:flex;align-items:center;justify-content:center;
-      width:${size}px;height:${size}px;background:#c4825a;">
+      width:${size}px;height:${size}px;background:#2b478f;">
       <span style="font-size:${fontSize}px;line-height:1;">${emoji}</span>
     </body></html>
   `);
@@ -771,15 +774,6 @@ function loadProgress() {
 }
 ```
 
-### Dark Mode with PWA
-
-Ensure `theme-color` changes with dark mode:
-
-```html
-<meta name="theme-color" content="#c4825a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
-```
-
 ### Single-Page Course (No Router Needed)
 
 Our courses are single-page HTML. This simplifies PWA setup:
@@ -797,7 +791,7 @@ When generating a new course, create these files:
 1. **`manifest.json`** — Copy template, replace `name`, `short_name`, `description`
 2. **`sw.js`** — Copy template, replace `{{course-slug}}`
 3. **`offline.html`** — Copy template, replace `{{Course Name}}`
-4. **`icons/`** — Generate with emoji + course color scheme
+4. **`icons/`** — Generate in ink blue on paper, with one simple shape
 5. **`index.html`** — Add `<head>` tags + SW registration + install prompt
 
 Total added code: ~3KB (manifest + sw.js + offline.html). Icons add ~50KB.

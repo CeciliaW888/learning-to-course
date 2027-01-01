@@ -673,7 +673,7 @@ function celebrateSuccess() {
     piece.className = 'confetti-piece';
     piece.style.left = `${Math.random() * 100}%`;
     piece.style.animationDelay = `${Math.random() * 0.5}s`;
-    piece.style.backgroundColor = ['#c4825a', '#4a7c59', '#f4d35e', '#5b8fa3'][Math.floor(Math.random() * 4)];
+    piece.style.backgroundColor = ['#2b478f', '#4a7c59', '#f4d35e', '#5b8fa3'][Math.floor(Math.random() * 4)];
     confetti.appendChild(piece);
   }
   
@@ -859,13 +859,6 @@ function toggleDiagramZoom(img) {
     margin: var(--space-2) 0 0 0;
   }
 }
-
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  .diagram-img {
-    filter: invert(0.88) hue-rotate(180deg);
-  }
-}
 ```
 
 ---
@@ -1040,7 +1033,7 @@ Every course website is a PWA. Include these elements in every generated site.
 <link rel="manifest" href="manifest.json">
 
 <!-- Theme color (matches design system) -->
-<meta name="theme-color" content="#c4825a">
+<meta name="theme-color" content="#2b478f">
 
 <!-- iOS PWA support -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1064,8 +1057,8 @@ Every course website is a PWA. Include these elements in every generated site.
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#c4825a",
-  "background_color": "#f5f0eb",
+  "theme_color": "#2b478f",
+  "background_color": "#fbfaf6",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -1233,7 +1226,7 @@ document.getElementById('install-dismiss')?.addEventListener('click', () => {
   left: 0;
   right: 0;
   background: white;
-  border-top: 2px solid var(--primary, #c4825a);
+  border-top: 2px solid var(--primary, #2b478f);
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -1269,7 +1262,7 @@ document.getElementById('install-dismiss')?.addEventListener('click', () => {
 .install-text span { font-size: 12px; color: var(--text-secondary, #666); }
 
 .install-btn {
-  background: var(--primary, #c4825a);
+  background: var(--primary, #2b478f);
   color: white;
   border: none;
   padding: 8px 20px;
@@ -1304,7 +1297,7 @@ document.getElementById('install-dismiss')?.addEventListener('click', () => {
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f5f0eb;
+      background: #fbfaf6;
       color: #2c2c2c;
       display: flex;
       align-items: center;
@@ -1324,7 +1317,7 @@ document.getElementById('install-dismiss')?.addEventListener('click', () => {
     h1 { font-size: 24px; margin-bottom: 8px; }
     p { color: #666; margin-bottom: 24px; line-height: 1.5; }
     .retry-btn {
-      background: #c4825a;
+      background: #2b478f;
       color: white;
       border: none;
       padding: 12px 32px;
@@ -1353,7 +1346,7 @@ Generate icons using SVG-based approach (works without external tools):
 
 ```javascript
 // Generate PWA icons using Canvas API
-function generateIcon(size, text, bgColor = '#c4825a', textColor = '#fff') {
+function generateIcon(size, text, bgColor = '#2b478f', textColor = '#fff') {
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -1560,7 +1553,7 @@ result = agent.<span class="code-function">invoke</span>({<span class="code-stri
 
 | Value | Color | Use for |
 |-------|-------|---------|
-| `"1"` | Terracotta | User / primary actor |
+| `"1"` | Ink blue | User / primary actor |
 | `"2"` | Blue | Agent / system response |
 | `"3"` | Green | Tool result / success |
 | `"4"` | Yellow | Thought / reasoning |

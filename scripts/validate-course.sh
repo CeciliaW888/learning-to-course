@@ -215,6 +215,23 @@ fi
 
 echo ""
 
+# ── Look ──
+echo "Look and Fonts"
+
+for ASSET in course-theme.css course-theme.js fonts/excalifont.woff2; do
+  [ -f "website/$ASSET" ] && pass "$ASSET exists" || fail "$ASSET missing (copy it from the skill's assets/)"
+done
+grep -q 'course-theme.css' website/index.html 2>/dev/null && pass "index.html loads the course theme" || fail "index.html does not load course-theme.css"
+grep -qE 'data-title="(plain|reading|hand)"' website/index.html 2>/dev/null && pass "Title font is set" || fail "Set data-title to plain, reading or hand on <html>"
+
+LOOK_FILES=$(find website -type f \( -name "*.html" -o -name "*.css" -o -name "*.svg" \) 2>/dev/null)
+BANNED=$(echo "$LOOK_FILES" | tr '\n' '\0' | xargs -0 grep -lE "(font-family|font|family|--font[a-z-]*)[\"']?[[:space:]]*[:=][^;}]*(Inter[\"',:;&]|Space[ +]Grotesk|Instrument[ +]Serif|Fraunces|Geist|Poppins|Montserrat|Roboto|Open[ +]Sans|Lato[\"',:;&]|Playfair)" 2>/dev/null)
+[ -z "$BANNED" ] && pass "No overused AI fonts" || fail "Overused fonts in: $(echo $BANNED)"
+DARK=$(echo "$LOOK_FILES" | tr '\n' '\0' | xargs -0 grep -l "prefers-color-scheme: *dark" 2>/dev/null)
+[ -z "$DARK" ] && pass "Light only, no dark mode" || fail "Dark mode found in: $(echo $DARK)"
+
+echo ""
+
 # ── 8. Icons ──
 echo "8. PWA Icons"
 

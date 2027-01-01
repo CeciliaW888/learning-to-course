@@ -14,12 +14,13 @@ Use this template instead of the `build.sh` approach when the course has 10 or m
 | `COURSE_SUBTITLE` | One-line description with duration | 21-Day Course · 1 hour/day |
 | `COURSE_DESCRIPTION` | Meta description | Learn to build AI agents from scratch |
 | `PWA_SHORT_NAME` | Max 12 chars for PWA | AI Agents |
-| `HERO_EMOJI` | Large emoji for hero | 🤖 |
-| `TAG_1` through `TAG_4` | Hero tags | 📖 Source-driven |
+| `HERO_ART` | One drawing of the subject, or nothing | `<img class="hero-art" src="course-sketch.webp" width="1120" height="840" alt="">` |
+| `TITLE_STYLE` | Title font: `plain`, `reading` or `hand` | plain |
+| `COURSE_SLUG` | Short course name | ai-agents |
+| `TAG_1` through `TAG_4` | Hero tags | Source-driven |
 | `GITHUB_USERNAME` | GitHub username | your-username |
 | `GITHUB_REPO` | Repository name | course-repo |
 | `WEEK_N_LABEL` | Week section labels | Week 1: Foundations |
-| `WEEK_N_COLOR` | Week accent colors | green-strong, yellow-strong, red-strong |
 
 ## Structure
 
@@ -28,6 +29,9 @@ website/
 ├── index.html              ← self-contained (inline CSS + JS)
 ├── styles.css              ← skill framework (for interactive modules)
 ├── main.js                 ← skill framework (for interactive modules)
+├── course-theme.css        ← the shared look, loads last
+├── course-theme.js
+├── fonts/
 ├── manifest.json
 ├── sw.js
 ├── offline.html
@@ -48,8 +52,7 @@ website/
 
 ### Hero Section
 ```html
-<div class="hero">
-  <div class="hero-emoji">HERO_EMOJI</div>
+<div class="hero"><div class="hero-in"><div>
   <h1>COURSE_TITLE</h1>
   <p class="subtitle">COURSE_SUBTITLE</p>
   <div class="hero-tags">
@@ -62,6 +65,8 @@ website/
     Install App
   </button>
 </div>
+HERO_ART
+</div></div>
 ```
 
 ### Progress Card with Day Grid
@@ -122,12 +127,6 @@ The day grid uses a 7-column CSS grid. JS generates N day dots with localStorage
 </div>
 ```
 
-Color-code weeks with left borders:
-```css
-.week-1 .week-card-header { border-left: 4px solid var(--green-strong); }
-.week-2 .week-card-header { border-left: 4px solid var(--yellow-strong); }
-.week-3 .week-card-header { border-left: 4px solid var(--red-strong); }
-```
 
 ### Lazy-Loading Interactive Modules
 ```javascript
@@ -195,23 +194,6 @@ const res = await fetch('./data/flashcards.json');
 
 // Quizzes
 const urls = ['./data/quiz-01.json', './data/quiz-02.json', './data/quiz-03.json'];
-```
-
-### Dark Mode
-
-```css
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cream: #1a1614;
-    --white: #242220;
-    --text-primary: #e8e0d8;
-    --text-secondary: #a09890;
-    --text-muted: #706860;
-    --border: #3a3430;
-    --shadow: rgba(0, 0, 0, 0.3);
-  }
-  .hero { background: linear-gradient(135deg, var(--cream) 0%, #221e1a 100%); }
-}
 ```
 
 ### GitHub Actions (No build step needed)

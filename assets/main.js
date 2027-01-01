@@ -699,7 +699,7 @@
      13. CONFETTI CELEBRATION
      ------------------------------------------------------------------ */
   function launchConfetti() {
-    var colors = ['#c4825a', '#4a7c59', '#f4d35e', '#5b8fa3', '#c86b5a'];
+    var colors = ['#e2694e', '#4a7c59', '#f4d35e', '#5b8fa3', '#c86b5a'];
     var container = document.createElement('div');
     container.className = 'confetti-container';
     container.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;overflow:hidden;';
