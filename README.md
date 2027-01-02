@@ -1,6 +1,8 @@
-[简体中文](README.zh-CN.md) | English
+<p align="center">
+  <img src="assets/readme/header.webp" width="100%" alt="Learning to Course: a topic becomes guides, quizzes, flashcards and diagrams">
+</p>
 
-# Learning to Course
+[简体中文](README.zh-CN.md) | English
 
 A Claude Code skill that turns **any learning topic** into a structured, installable PWA course with daily study guides, interactive quizzes, and a GitHub repository.
 
@@ -100,7 +102,5 @@ Courses include 17 interactive element types:
 | Reflection questions | Saved to localStorage for review |
 | Progress tracking | Streaks, quiz scores, section completion |
 | Confetti celebration | Reward on quiz success |
-
----
 
 Built with Claude Code.

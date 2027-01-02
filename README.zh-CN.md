@@ -1,6 +1,8 @@
-[English](README.md) | 简体中文
+<p align="center">
+  <img src="assets/readme/header.webp" width="100%" alt="Learning to Course: a topic becomes guides, quizzes, flashcards and diagrams">
+</p>
 
-# Learning to Course
+[English](README.md) | 简体中文
 
 一个 Claude Code 技能，能将**任何学习主题**转化为结构化的 PWA 课程，包含每日学习指南、互动测验和 GitHub 仓库。
 
@@ -100,7 +102,5 @@ npx skills add CeciliaW888/learning-to-course
 | 反思问题 | 保存到本地存储供回顾 |
 | 进度追踪 | 连续学习天数、测验分数、完成度 |
 | 完成庆祝 | 测验通过时的撒花动画 |
-
----
 
 使用 Claude Code 构建。
